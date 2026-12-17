@@ -371,6 +371,13 @@ const UI_STRINGS = {
     authAccountExists: "Энэ нэртэй бүртгэл аль хэдийн байна. Нэвтэрнэ үү!",
     authLoggedInMsg: "Амжилттай нэвтэрлээ!",
     privacyNoticeBox: "Нууцлалын баталгаа: Таны оруулсан хувийн мэдээлэл (нэр, нас, нууц үг, суралцах түүх)-ийг сайт эзэмшигч ямар ч зорилгоор ашиглахгүй бөгөөд гуравдагч этгээдэд дамжуулахгүй.",
+    surveyNotifTitle: "Богино судалгаа: Манай сайт таньд таалагдаж байна уу?",
+    surveyNotifDesc: "Сайтыг улам сайжруулахад таны санал тусална. Хариулсанд +20 зоос бэлэглэнэ!",
+    surveyOptLove: "😍 Тийм, маш их",
+    surveyOptOkay: "🙂 Дунд зэрэг",
+    surveyOptImprove: "🤔 Сайжруулах хэрэгтэй",
+    surveyThanksMsg: "Судалгаанд оролцсонд баярлалаа! +20 бүдэг нил ягаан зоос!",
+    surveyDoneBadge: "✓ Саналаа өгсөн",
     saveProfileBtn: "Профайл хадгалах",
     switchAccountBtn: "Бүртгэл солих",
     deleteAccountBtn: "Бүртгэл устгах",
@@ -507,6 +514,13 @@ const UI_STRINGS = {
     authAccountExists: "Аккаунт уже существует. Войдите!",
     authLoggedInMsg: "Вход выполнен успешно!",
     privacyNoticeBox: "Гарантия конфиденциальности: Владелец сайта не использует и не передает ваши личные данные третьим лицам.",
+    surveyNotifTitle: "Короткий опрос: Вам нравится наш сайт?",
+    surveyNotifDesc: "Ваш отзыв поможет сделать платформу лучше. За ответ +20 монет!",
+    surveyOptLove: "😍 Да, очень нравится",
+    surveyOptOkay: "🙂 Нормально",
+    surveyOptImprove: "🤔 Можно улучшить",
+    surveyThanksMsg: "Спасибо за участие в опросе! +20 фиолетовых монет!",
+    surveyDoneBadge: "✓ Вы ответили",
     saveProfileBtn: "Сохранить профиль",
     switchAccountBtn: "Сменить аккаунт",
     deleteAccountBtn: "Удалить аккаунт",
@@ -643,6 +657,13 @@ const UI_STRINGS = {
     authAccountExists: "Account already exists. Please log in!",
     authLoggedInMsg: "Signed in successfully!",
     privacyNoticeBox: "Privacy Guarantee: Your personal data will never be used, sold, or shared by the site owner.",
+    surveyNotifTitle: "Quick Survey: Do you like our website?",
+    surveyNotifDesc: "Your feedback helps us improve. Earn +20 V-coins for answering!",
+    surveyOptLove: "😍 Yes, I love it",
+    surveyOptOkay: "🙂 It's okay",
+    surveyOptImprove: "🤔 Needs improvement",
+    surveyThanksMsg: "Thank you for your feedback! +20 V-Coins!",
+    surveyDoneBadge: "✓ Feedback submitted",
     saveProfileBtn: "Save Profile",
     switchAccountBtn: "Switch Account",
     deleteAccountBtn: "Delete Account",
@@ -779,6 +800,13 @@ const UI_STRINGS = {
     authAccountExists: "该用户名已存在，请直接登录！",
     authLoggedInMsg: "登录成功！",
     privacyNoticeBox: "隐私承诺：网站所有者绝不会使用、出售或向任何第三方分享您的个人信息。",
+    surveyNotifTitle: "简短调查：您喜欢我们的网站吗？",
+    surveyNotifDesc: "您的反馈将帮助我们做得更好，参与即可获得 +20 V金币！",
+    surveyOptLove: "😍 非常喜欢",
+    surveyOptOkay: "🙂 还可以",
+    surveyOptImprove: "🤔 需要改进",
+    surveyThanksMsg: "感谢参与调查！+20 淡紫色V金币！",
+    surveyDoneBadge: "✓ 已提交反馈",
     saveProfileBtn: "保存资料",
     switchAccountBtn: "切换账号",
     deleteAccountBtn: "删除账号",
@@ -915,6 +943,13 @@ const UI_STRINGS = {
     authAccountExists: "すでに登録済みのアカウントです。ログインしてください。",
     authLoggedInMsg: "ログインしました！",
     privacyNoticeBox: "プライバシー保証：サイト運営者がお客様の個人情報を利用・共有することは一切ありません。",
+    surveyNotifTitle: "簡単アンケート：当サイトは気に入っていただけましたか？",
+    surveyNotifDesc: "改善の参考にさせてください。回答すると +20 Vコインを進呈します！",
+    surveyOptLove: "😍 とても気に入っている",
+    surveyOptOkay: "🙂 まあまあ",
+    surveyOptImprove: "🤔 改善してほしい",
+    surveyThanksMsg: "ご回答ありがとうございます！+20 Vコイン獲得！",
+    surveyDoneBadge: "✓ 回答済み",
     saveProfileBtn: "プロフィールを保存",
     switchAccountBtn: "アカウント切替",
     deleteAccountBtn: "アカウント削除",
@@ -1726,6 +1761,14 @@ const DEFAULT_STATE = {
     { id: "req-2", name: "Mei_ZH", avatar: "🐼", level: "B2" }
   ],
   notifications: [
+    {
+      id: "n-survey",
+      type: "site_survey",
+      unread: true,
+      answered: false,
+      choice: "",
+      date: "2026-12-18"
+    },
     {
       id: "n-weekly",
       type: "weekly_exam",
@@ -3160,9 +3203,36 @@ function sendFriendRequest() {
 }
 
 function renderNotificationsView() {
+  const surveyNotif = state.notifications.find(n => n.type === "site_survey");
   return `
     <div class="space-y-6 page-view">
       <h1 class="text-2xl font-black">🔔 ${t("notifTitle")}</h1>
+
+      <!-- Single Site Feedback Survey Notification -->
+      ${surveyNotif ? `
+        <div class="p-6 rounded-3xl border-4 border-purple-500 bg-purple-500/10 flex flex-col gap-4">
+          <div class="flex flex-wrap items-start justify-between gap-2">
+            <div class="space-y-1">
+              <h2 class="text-xl font-black">📊 ${t("surveyNotifTitle")}</h2>
+              <p class="text-sm font-semibold">${t("surveyNotifDesc")}</p>
+            </div>
+            ${surveyNotif.answered ? `<span class="px-3 py-1 rounded-full bg-emerald-600 text-white text-xs font-black">${t("surveyDoneBadge")}</span>` : ""}
+          </div>
+          ${!surveyNotif.answered ? `
+            <div class="flex flex-wrap gap-2">
+              <button onclick="submitSiteSurvey('love')" class="px-4 py-2.5 rounded-xl bg-emerald-600 text-white font-black text-sm btn-tactile">
+                ${t("surveyOptLove")}
+              </button>
+              <button onclick="submitSiteSurvey('okay')" class="px-4 py-2.5 rounded-xl bg-amber-400 text-zinc-950 font-black text-sm btn-tactile">
+                ${t("surveyOptOkay")}
+              </button>
+              <button onclick="submitSiteSurvey('improve')" class="px-4 py-2.5 rounded-xl bg-rose-600 text-white font-black text-sm btn-tactile">
+                ${t("surveyOptImprove")}
+              </button>
+            </div>
+          ` : ""}
+        </div>
+      ` : ""}
 
       <!-- End-of-Week Review Exam Alert -->
       <div class="p-6 rounded-3xl border-4 border-amber-400 bg-amber-400/15 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
@@ -3225,258 +3295,259 @@ function respondFriendReq(reqId, accept) {
   renderAll();
 }
 
-function renderProfileView() {
-  const costumes = [
-    { name: "Cyber Samurai", icon: "🥷", price: "$2.99" },
-    { name: "Royal Scholar", icon: "👑", price: "$3.99" },
-    { name: "Cosmic Astronaut", icon: "🧑‍🚀", price: "$4.99" }
-  ];
-  const avatars = ["🦊", "🐺", "🦉", "🐉", "🐼", "🦁", "🥷", "👑", "🧑‍🚀"];
-  const isLoginTab = state.authMode !== "signup";
-
-  return `
-    <div class="space-y-6 page-view">
-      <!-- Mandatory Clear Privacy Guarantee -->
-      <div class="p-4 rounded-2xl border-2 border-emerald-500 bg-emerald-500/10 font-bold text-sm">
-        🔒 ${t("privacyNoticeBox")}
-      </div>
-
-      <!-- Dedicated Sign In (Log In) & Register (Sign Up) Panel -->
-      <div class="p-6 rounded-3xl border-2 border-purple-500 bg-white dark:bg-zinc-900 space-y-5">
-        <div class="flex flex-wrap items-center justify-between gap-3">
-          <div class="flex items-center gap-2">
-            <button onclick="state.authMode='login'; renderAll()"
-              class="px-4 py-2.5 rounded-xl border-2 font-black text-sm btn-tactile ${
-                isLoginTab ? "bg-purple-600 border-purple-300 text-white" : "border-zinc-400 dark:border-zinc-700"
-              }">
-              🔑 ${t("authSignInTab")}
-            </button>
-            <button onclick="state.authMode='signup'; renderAll()"
-              class="px-4 py-2.5 rounded-xl border-2 font-black text-sm btn-tactile ${
-                !isLoginTab ? "bg-purple-600 border-purple-300 text-white" : "border-zinc-400 dark:border-zinc-700"
-              }">
-              ✨ ${t("authSignUpTab")}
-            </button>
-          </div>
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3">
-          <div>
-            <label class="block text-xs font-black mb-1">${t("authEmailLabel")}</label>
-            <input id="auth-email" type="email" value="${state.user.isGuest ? "" : (state.user.email || "")}" placeholder="${t("authEmailPlaceholder")}"
-              class="w-full px-4 py-2.5 rounded-xl border-2 border-zinc-900 dark:border-zinc-300 bg-zinc-50 dark:bg-zinc-950 font-bold text-sm" />
-          </div>
-          <div>
-            <label class="block text-xs font-black mb-1">${t("authUsernameLabel")}</label>
-            <input id="auth-username" type="text" value="${state.user.isGuest ? "" : state.user.name}" placeholder="${t("authUsernameLabel")}"
-              class="w-full px-4 py-2.5 rounded-xl border-2 border-zinc-900 dark:border-zinc-300 bg-zinc-50 dark:bg-zinc-950 font-bold text-sm" />
-          </div>
-          ${!isLoginTab ? `
-            <div>
-              <label class="block text-xs font-black mb-1">${t("authAgeLabel")}</label>
-              <input id="auth-age" type="number" min="5" max="120" value="${state.user.age || 20}"
-                class="w-full px-4 py-2.5 rounded-xl border-2 border-zinc-900 dark:border-zinc-300 bg-zinc-50 dark:bg-zinc-950 font-bold text-sm" />
-            </div>
-          ` : ""}
-          <div>
-            <label class="block text-xs font-black mb-1">${t("authPasswordLabel")}</label>
-            <input id="auth-password" type="password" placeholder="••••••••"
-              class="w-full px-4 py-2.5 rounded-xl border-2 border-zinc-900 dark:border-zinc-300 bg-zinc-50 dark:bg-zinc-950 font-bold text-sm" />
-          </div>
-        </div>
-
-        <div class="flex flex-wrap items-center gap-3">
-          ${isLoginTab
-            ? `<button onclick="handleUserLogin()" class="px-6 py-3 rounded-2xl bg-purple-600 text-white font-black text-sm btn-tactile">
-                ✉️ ${t("authLoginBtn")}
-              </button>`
-            : `<button onclick="handleUserRegister()" class="px-6 py-3 rounded-2xl bg-emerald-600 text-white font-black text-sm btn-tactile">
-                ✉️ ${t("authRegisterBtn")}
-              </button>`
-          }
-        </div>
-
-        <!-- Saved Accounts Quick Switch -->
-        ${state.accounts && state.accounts.length > 0 ? `
-          <div class="pt-3 border-t border-zinc-200 dark:border-zinc-800 space-y-2">
-            <div class="text-xs font-black uppercase text-zinc-500 dark:text-zinc-400">${t("authSavedAccountsTitle")}</div>
-            <div class="flex flex-wrap gap-2">
-              ${state.accounts.map(acc => `
-                <button onclick="quickSwitchSavedAccount('${acc.name}')"
-                  class="px-3.5 py-2 rounded-xl border-2 border-purple-400 bg-purple-500/10 font-extrabold text-xs flex items-center gap-2 btn-tactile">
-                  <span>${acc.avatar}</span>
-                  <span>${acc.name}</span>
-                  ${acc.email ? `<span class="text-purple-600 dark:text-purple-300">• ${acc.email}</span>` : ""}
-                  <span class="opacity-75">(${acc.coins} V)</span>
-                </button>
-              `).join("")}
-            </div>
-          </div>
-        ` : ""}
-      </div>
-
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <!-- Profile Editor -->
-        <div class="p-6 rounded-3xl border-2 border-zinc-900 dark:border-zinc-700 bg-white dark:bg-zinc-900 space-y-4">
-          <h1 class="text-2xl font-black">👤 ${t("profileTitle")}</h1>
-          <div class="flex flex-wrap gap-2">
-            ${avatars.map(av => `
-              <button onclick="state.user.avatar='${av}'; renderAll()"
-                class="w-11 h-11 rounded-xl border-2 text-2xl btn-tactile ${state.user.avatar === av ? "border-purple-500 bg-purple-600/20" : "border-zinc-300 dark:border-zinc-700"}">
-                ${av}
-              </button>
-            `).join("")}
-          </div>
-
-          <div class="space-y-3">
-            <input id="prof-email" type="email" value="${state.user.email || ""}" placeholder="${t("authEmailPlaceholder")}" class="w-full px-4 py-2.5 rounded-xl border-2 border-zinc-900 dark:border-zinc-300 bg-zinc-50 dark:bg-zinc-950 font-bold text-sm" />
-            <input id="prof-name" type="text" value="${state.user.name}" class="w-full px-4 py-2.5 rounded-xl border-2 border-zinc-900 dark:border-zinc-300 bg-zinc-50 dark:bg-zinc-950 font-bold text-sm" />
-            <input id="prof-age" type="number" value="${state.user.age}" class="w-full px-4 py-2.5 rounded-xl border-2 border-zinc-900 dark:border-zinc-300 bg-zinc-50 dark:bg-zinc-950 font-bold text-sm" />
-            <input id="prof-pass" type="password" placeholder="••••••••" class="w-full px-4 py-2.5 rounded-xl border-2 border-zinc-900 dark:border-zinc-300 bg-zinc-50 dark:bg-zinc-950 font-bold text-sm" />
-          </div>
-
-          <div class="flex flex-wrap gap-2 pt-2">
-            <button onclick="saveUserProfile()" class="px-5 py-2.5 rounded-xl bg-purple-600 text-white font-black text-sm btn-tactile">
-              💾 ${t("saveProfileBtn")}
-            </button>
-            <button onclick="openOnboardingModal()" class="px-4 py-2.5 rounded-xl border-2 border-purple-500 font-black text-sm btn-tactile">
-              🎯 ${t("onboardingTitle")}
-            </button>
-            <button onclick="switchAccount()" class="px-4 py-2.5 rounded-xl border-2 border-zinc-500 font-black text-sm btn-tactile">
-              🔄 ${t("switchAccountBtn")}
-            </button>
-            <button onclick="deleteAccount()" class="px-4 py-2.5 rounded-xl bg-rose-600 text-white font-black text-sm btn-tactile">
-              🗑️ ${t("deleteAccountBtn")}
-            </button>
-          </div>
-        </div>
-
-        <!-- Paid Avatar Costume Shop -->
-        <div class="p-6 rounded-3xl border-2 border-purple-500 bg-white dark:bg-zinc-900 space-y-4">
-          <h2 class="text-xl font-black">👘 ${t("costumeShopTitle")}</h2>
-          <div class="space-y-3">
-            ${costumes.map(c => {
-              const owned = state.user.ownedCostumes.includes(c.name);
-              return `
-                <div class="p-4 rounded-2xl border-2 border-zinc-300 dark:border-zinc-700 flex items-center justify-between gap-3">
-                  <div class="flex items-center gap-3">
-                    <span class="text-3xl">${c.icon}</span>
-                    <div>
-                      <div class="font-black">${c.name}</div>
-                      <div class="text-xs font-extrabold text-purple-600 dark:text-purple-300">${c.price}</div>
-                    </div>
-                  </div>
-                  <button onclick="buyAvatarCostume('${c.name}', '${c.icon}')"
-                    class="px-4 py-2 rounded-xl font-black text-xs btn-tactile ${owned ? "bg-emerald-600 text-white" : "bg-purple-600 text-white"}">
-                    ${owned ? "✓ Equip" : t("buyCostumeBtn")}
-                  </button>
-                </div>
-              `;
-            }).join("")}
-          </div>
-        </div>
-      </div>
-    </div>
-  `;
+function submitSiteSurvey(choice) {
+  const survey = state.notifications.find(n => n.type === "site_survey");
+  if (!survey || survey.answered) return;
+  survey.answered = true;
+  survey.unread = false;
+  survey.choice = choice;
+  state.user.coins += 20;
+  saveState();
+  showToast(t("surveyThanksMsg"), "coin");
+  renderAll();
 }
 
 function syncCurrentUserToAccounts() {
-  if (!state.user.isGuest && state.user.name) {
-    state.accounts = state.accounts || [];
-    const existingIdx = state.accounts.findIndex(a => a.name.toLowerCase() === state.user.name.toLowerCase());
-    const snapshot = { ...state.user, isGuest: false };
-    if (existingIdx >= 0) state.accounts[existingIdx] = snapshot;
-    else state.accounts.push(snapshot);
-  }
-}
-
-function handleUserLogin() {
-  const email = (document.getElementById("auth-email").value || "").trim().toLowerCase();
-  const usernameInput = (document.getElementById("auth-username").value || "").trim();
-  const password = (document.getElementById("auth-password").value || "");
-
-  if (!email && !usernameInput) {
-    showToast(t("authEmailRequired"), "error");
-    return;
-  }
-  if (email && !email.includes("@")) {
-    showToast(t("authEmailRequired"), "error");
-    return;
-  }
-
-  const found = (state.accounts || []).find(a =>
-    (email && (a.email || "").toLowerCase() === email) ||
-    (usernameInput && a.name.toLowerCase() === usernameInput.toLowerCase())
+  if (!state.accounts) state.accounts = [];
+  if (state.user.isGuest) return;
+  const idx = state.accounts.findIndex(
+    a => (state.user.email && a.email === state.user.email) || a.name === state.user.name
   );
-
-  if (found) {
-    if (found.password && password && found.password !== password) {
-      showToast(t("authInvalidCreds"), "error");
-      return;
-    }
-    syncCurrentUserToAccounts();
-    state.user = {
-      ...found,
-      email: email || found.email || "",
-      isGuest: false
-    };
-    saveState();
-    showToast(`✓ ${t("authLoggedInMsg")} (${state.user.email || state.user.name})`, "success");
-    renderAll();
+  if (idx >= 0) {
+    state.accounts[idx] = { ...state.user };
   } else {
-    const derivedName = usernameInput || (email ? email.split("@")[0] : "Learner");
-    syncCurrentUserToAccounts();
-    state.user = {
-      ...state.user,
-      name: derivedName,
-      email: email || "",
-      password: password || state.user.password,
-      isGuest: false
-    };
-    syncCurrentUserToAccounts();
-    saveState();
-    showToast(`✓ ${t("authLoggedInMsg")} (${email || derivedName})`, "success");
-    renderAll();
+    state.accounts.push({ ...state.user });
   }
 }
 
-function handleUserRegister() {
-  const email = (document.getElementById("auth-email").value || "").trim().toLowerCase();
-  const usernameInput = (document.getElementById("auth-username").value || "").trim();
-  const ageEl = document.getElementById("auth-age");
-  const age = ageEl ? (parseInt(ageEl.value, 10) || 18) : (state.user.age || 18);
-  const password = (document.getElementById("auth-password").value || "");
+function handleLogin() {
+  const identifier = (document.getElementById("login-identifier").value || "").trim().toLowerCase();
+  const password = (document.getElementById("login-password").value || "").trim();
+  const found = (state.accounts || []).find(
+    a => (a.email && a.email.toLowerCase() === identifier) || a.name.toLowerCase() === identifier
+  );
+  if (!found || (found.password && found.password !== password)) {
+    showToast(t("authInvalidCreds"), "error");
+    return;
+  }
+  syncCurrentUserToAccounts();
+  state.user = { ...found, isGuest: false };
+  saveState();
+  showToast(t("authLoggedInMsg"), "success");
+  renderAll();
+}
+
+function handleRegister() {
+  const email = (document.getElementById("reg-email").value || "").trim().toLowerCase();
+  const name = (document.getElementById("reg-name").value || "").trim() || "Learner";
+  const age = parseInt(document.getElementById("reg-age").value, 10) || 18;
+  const password = (document.getElementById("reg-password").value || "").trim();
 
   if (!email || !email.includes("@")) {
     showToast(t("authEmailRequired"), "error");
     return;
   }
-
-  const username = usernameInput || email.split("@")[0];
-  const exists = (state.accounts || []).some(a =>
-    (a.email && a.email.toLowerCase() === email) ||
-    a.name.toLowerCase() === username.toLowerCase()
+  const exists = (state.accounts || []).some(
+    a => (a.email && a.email.toLowerCase() === email) || a.name.toLowerCase() === name.toLowerCase()
   );
   if (exists) {
     showToast(t("authAccountExists"), "error");
-    state.authMode = "login";
-    renderAll();
     return;
   }
-
   syncCurrentUserToAccounts();
   state.user = {
-    ...DEFAULT_STATE.user,
-    name: username,
+    ...structuredClone(DEFAULT_STATE.user),
+    isGuest: false,
     email,
+    name,
     age,
-    password,
-    avatar: state.user.avatar || "🦊",
-    isGuest: false
+    password
   };
   syncCurrentUserToAccounts();
   saveState();
-  showToast(`✓ ${t("authLoggedInMsg")} (${email})`, "success");
+  showToast(t("authLoggedInMsg"), "success");
   openOnboardingModal();
   renderAll();
+}
+
+function renderProfileView() {
+  const avatars = ["🦊", "🐺", "🦉", "🐉", "🐼", "🦁", "🐰", "🐱"];
+  const costumes = [
+    { name: "Default Explorer", icon: "🦊", price: "$0.00" },
+    { name: "Purple Scholar", icon: "🧙", price: "$2.99" },
+    { name: "Cyber Knight", icon: "🤖", price: "$4.99" },
+    { name: "Royal Crown", icon: "👑", price: "$5.99" }
+  ];
+
+  return `
+    <div class="space-y-6 page-view">
+      <div class="p-6 rounded-3xl border-2 border-purple-500 bg-white dark:bg-zinc-900 flex flex-wrap items-center justify-between gap-4">
+        <div class="flex items-center gap-4">
+          <span class="text-5xl">${state.user.avatar}</span>
+          <div>
+            <h1 class="text-2xl font-black">${t("profileTitle")}</h1>
+            <p class="text-sm font-bold text-purple-600 dark:text-purple-300">
+              ${state.user.name} ${state.user.email ? `• ${state.user.email}` : ""} • ${state.user.costume}
+            </p>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          ${!state.user.isGuest ? `
+            <button onclick="logoutToGuest()" class="px-4 py-2 rounded-xl border-2 border-zinc-900 dark:border-zinc-300 font-black text-xs btn-tactile">
+              🚪 ${t("authLogoutBtn")}
+            </button>
+          ` : ""}
+          <button onclick="deleteAccount()" class="px-4 py-2 rounded-xl bg-rose-600 text-white font-black text-xs btn-tactile">
+            🗑️ ${t("deleteAccountBtn")}
+          </button>
+        </div>
+      </div>
+
+      <!-- Privacy Notice -->
+      <div class="p-4 rounded-2xl border-2 border-emerald-500 bg-emerald-500/10 text-sm font-bold">
+        🔒 ${t("privacyNoticeBox")}
+      </div>
+
+      ${state.user.isGuest ? `
+        <!-- Auth Tabs: Log In / Sign Up with Gmail or Email -->
+        <div class="p-6 rounded-3xl border-2 border-zinc-900 dark:border-zinc-700 bg-white dark:bg-zinc-900 space-y-5 max-w-2xl mx-auto">
+          <div class="flex gap-2">
+            <button onclick="state.authMode='login'; renderAll()"
+              class="flex-1 py-2.5 rounded-xl border-2 font-black text-sm btn-tactile ${
+                state.authMode === "login" ? "bg-purple-600 border-purple-300 text-white" : "border-zinc-400 dark:border-zinc-700"
+              }">${t("authSignInTab")}</button>
+            <button onclick="state.authMode='signup'; renderAll()"
+              class="flex-1 py-2.5 rounded-xl border-2 font-black text-sm btn-tactile ${
+                state.authMode === "signup" ? "bg-purple-600 border-purple-300 text-white" : "border-zinc-400 dark:border-zinc-700"
+              }">${t("authSignUpTab")}</button>
+          </div>
+
+          ${state.authMode === "login" ? `
+            <div class="space-y-3">
+              <div>
+                <label class="block text-xs font-black mb-1">${t("authEmailLabel")} / ${t("authUsernameLabel")}</label>
+                <input id="login-identifier" type="text" placeholder="${t("authEmailPlaceholder")}"
+                  class="w-full px-4 py-3 rounded-xl border-2 border-zinc-900 dark:border-zinc-300 bg-zinc-50 dark:bg-zinc-950 font-bold text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-black mb-1">${t("authPasswordLabel")}</label>
+                <input id="login-password" type="password" placeholder="••••••"
+                  class="w-full px-4 py-3 rounded-xl border-2 border-zinc-900 dark:border-zinc-300 bg-zinc-50 dark:bg-zinc-950 font-bold text-sm" />
+              </div>
+              <button onclick="handleLogin()" class="w-full py-3 rounded-2xl bg-purple-600 text-white font-black text-sm btn-tactile">
+                ${t("authLoginBtn")}
+              </button>
+            </div>
+          ` : `
+            <div class="space-y-3">
+              <div>
+                <label class="block text-xs font-black mb-1">${t("authEmailLabel")}</label>
+                <input id="reg-email" type="email" placeholder="${t("authEmailPlaceholder")}"
+                  class="w-full px-4 py-3 rounded-xl border-2 border-zinc-900 dark:border-zinc-300 bg-zinc-50 dark:bg-zinc-950 font-bold text-sm" />
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-black mb-1">${t("authUsernameLabel")}</label>
+                  <input id="reg-name" type="text" placeholder="VocabStar"
+                    class="w-full px-4 py-3 rounded-xl border-2 border-zinc-900 dark:border-zinc-300 bg-zinc-50 dark:bg-zinc-950 font-bold text-sm" />
+                </div>
+                <div>
+                  <label class="block text-xs font-black mb-1">${t("authAgeLabel")}</label>
+                  <input id="reg-age" type="number" value="20"
+                    class="w-full px-4 py-3 rounded-xl border-2 border-zinc-900 dark:border-zinc-300 bg-zinc-50 dark:bg-zinc-950 font-bold text-sm" />
+                </div>
+              </div>
+              <div>
+                <label class="block text-xs font-black mb-1">${t("authPasswordLabel")}</label>
+                <input id="reg-password" type="password" placeholder="••••••"
+                  class="w-full px-4 py-3 rounded-xl border-2 border-zinc-900 dark:border-zinc-300 bg-zinc-50 dark:bg-zinc-950 font-bold text-sm" />
+              </div>
+              <button onclick="handleRegister()" class="w-full py-3 rounded-2xl bg-purple-600 text-white font-black text-sm btn-tactile">
+                ${t("authRegisterBtn")}
+              </button>
+            </div>
+          `}
+
+          ${(state.accounts || []).length > 0 ? `
+            <div class="pt-4 border-t-2 border-zinc-200 dark:border-zinc-800 space-y-2">
+              <div class="text-xs font-black">${t("authSavedAccountsTitle")}</div>
+              <div class="flex flex-wrap gap-2">
+                ${state.accounts.map(acc => `
+                  <button onclick="quickSwitchSavedAccount('${acc.name.replace(/'/g, "")}')"
+                    class="px-3 py-2 rounded-xl border-2 border-purple-400 text-xs font-black flex items-center gap-2 btn-tactile">
+                    <span>${acc.avatar}</span>
+                    <span>${acc.name}</span>
+                  </button>
+                `).join("")}
+              </div>
+            </div>
+          ` : ""}
+        </div>
+      ` : `
+        <!-- Edit Logged-In Profile -->
+        <div class="p-6 rounded-3xl border-2 border-zinc-900 dark:border-zinc-700 bg-white dark:bg-zinc-900 space-y-4">
+          <div class="flex flex-wrap gap-2">
+            ${avatars.map(av => `
+              <button onclick="state.user.avatar='${av}'; saveState(); renderAll()"
+                class="w-12 h-12 rounded-xl border-2 text-2xl flex items-center justify-center btn-tactile ${
+                  state.user.avatar === av ? "border-purple-500 bg-purple-500/20" : "border-zinc-300 dark:border-zinc-700"
+                }">${av}</button>
+            `).join("")}
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-black mb-1">${t("authUsernameLabel")}</label>
+              <input id="prof-name" type="text" value="${state.user.name}"
+                class="w-full px-4 py-2.5 rounded-xl border-2 border-zinc-900 dark:border-zinc-300 bg-zinc-50 dark:bg-zinc-950 font-bold text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-black mb-1">${t("authEmailLabel")}</label>
+              <input id="prof-email" type="email" value="${state.user.email || ""}" placeholder="${t("authEmailPlaceholder")}"
+                class="w-full px-4 py-2.5 rounded-xl border-2 border-zinc-900 dark:border-zinc-300 bg-zinc-50 dark:bg-zinc-950 font-bold text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-black mb-1">${t("authAgeLabel")}</label>
+              <input id="prof-age" type="number" value="${state.user.age}"
+                class="w-full px-4 py-2.5 rounded-xl border-2 border-zinc-900 dark:border-zinc-300 bg-zinc-50 dark:bg-zinc-950 font-bold text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-black mb-1">${t("authPasswordLabel")}</label>
+              <input id="prof-pass" type="password" placeholder="••••••"
+                class="w-full px-4 py-2.5 rounded-xl border-2 border-zinc-900 dark:border-zinc-300 bg-zinc-50 dark:bg-zinc-950 font-bold text-sm" />
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="saveUserProfile()" class="px-5 py-2.5 rounded-xl bg-purple-600 text-white font-black text-sm btn-tactile">
+              💾 ${t("saveProfileBtn")}
+            </button>
+            <button onclick="switchAccount()" class="px-5 py-2.5 rounded-xl border-2 border-purple-500 font-black text-sm btn-tactile">
+              🔄 ${t("switchAccountBtn")}
+            </button>
+          </div>
+        </div>
+      `}
+
+      <!-- Avatar Costume Shop -->
+      <section class="p-6 rounded-3xl border-2 border-zinc-900 dark:border-zinc-700 bg-white dark:bg-zinc-900 space-y-4">
+        <h2 class="text-xl font-black">👗 ${t("costumeShopTitle")}</h2>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          ${costumes.map(c => {
+            const owned = (state.user.ownedCostumes || []).includes(c.name);
+            return `
+              <div class="p-4 rounded-2xl border-2 ${state.user.costume === c.name ? "border-emerald-500 bg-emerald-500/10" : "border-zinc-300 dark:border-zinc-700"} text-center space-y-2">
+                <div class="text-4xl">${c.icon}</div>
+                <div class="font-black text-sm">${c.name}</div>
+                <div class="text-xs font-bold text-purple-600 dark:text-purple-300">${owned ? "✓" : c.price}</div>
+                <button onclick="buyAvatarCostume('${c.name}', '${c.icon}')" class="w-full py-2 rounded-xl bg-purple-600 text-white font-black text-xs btn-tactile">
+                  ${owned ? "✓" : t("buyCostumeBtn")}
+                </button>
+              </div>
+            `;
+          }).join("")}
+        </div>
+      </section>
+    </div>
+  `;
 }
 
 function quickSwitchSavedAccount(name) {
